@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Art Studio | Curated Art Collection</title>
+
+    <meta name="description"
+          content="Explore a collection of art, creative expressions, colours and visual stories.">
+
+    <link rel="stylesheet" href="output.css">
+   
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="bg-[#080808] text-white">
+
+    <%- include('./partials/nav') %>
+
+    <!-- INTRO SECTION -->
+    <section class="px-6 md:px-12 pt-16 md:pt-24 pb-12">
+
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 reveal">
+
+            <div>
+
+                <p class="text-xs uppercase tracking-[0.3em] text-gallery-muted mb-5">
+                    An independent art collection
+                </p>
+
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight">
+                    Art is a way of
+                    <br>
+                    <span class="italic">seeing things.</span>
+                </h1>
+
+            </div>
+
+            <p class="text-sm text-gallery-muted leading-7 max-w-sm">
+                A collection of artwork, ideas and visual expressions.
+                Explore each piece, created with its own story,
+                feeling and perspective.
+            </p>
+
+        </div>
+
+    </section>
+
+  <%- include("partials/gallery-slider") %>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="px-6 md:px-12 py-24 md:py-32">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20">
+
+            <div class="reveal">
+
+                <p class="text-xs uppercase tracking-[0.3em]
+                          text-gallery-muted mb-6">
+                    About the collection
+                </p>
+
+                <h2 class="font-serif text-5xl md:text-7xl leading-tight">
+                    Beyond the
+                    <br>
+                    <span class="italic">canvas.</span>
+                </h2>
+
+            </div>
+
+            <div class="flex flex-col justify-end reveal">
+
+                <p class="text-base md:text-lg leading-8">
+                    Art is not always about what we see. Sometimes it is
+                    about what we feel, remember or imagine.
+                    This collection brings together creative expressions
+                    that capture those moments and turn them into something
+                    tangible.
+                </p>
+
+                <p class="text-sm text-gallery-muted leading-7 mt-6">
+                    Each piece has its own character. Each colour,
+                    texture and composition tells a different story.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="px-6 md:px-12 pb-24 md:pb-32">
+
+        <div class="border-t border-black/15 pt-12 reveal">
+
+            <p class="text-xs uppercase tracking-[0.3em]
+                      text-gallery-muted mb-6">
+                Get in touch
+            </p>
+
+            <div class="flex flex-col md:flex-row
+                        md:justify-between md:items-end gap-10">
+
+                <h2 class="font-serif text-5xl md:text-7xl leading-tight">
+                    Let's talk
+                    <br>
+                    <span class="italic">about art.</span>
+                </h2>
+
+                <a href="mailto:hello@artstudio.com"
+                   class="inline-flex items-center gap-4
+                          border-b border-black pb-3 text-sm
+                          hover:text-gallery-muted transition">
+
+                    <span>Send an enquiry</span>
+
+                    <span>↗</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <%- include('./partials/footer') %>
+
+    <!-- GALLERY DATA -->
+    <script id="galleryData" type="application/json">
+        <%- JSON.stringify(artworks).replace(/</g, '\\u003c') %>
+    </script>
+
+    <!-- JS -->
+    <script src="/js/gallery.js"></script>
+
+</body>
+</html>

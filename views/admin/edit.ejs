@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Artwork | ArtAshiyana</title>
+    <link rel="stylesheet" href="/output.css">
+</head>
+
+<body class="min-h-screen bg-[#111111] text-white">
+
+    <main class="mx-auto w-full max-w-5xl px-5 py-8 sm:px-8 sm:py-12">
+
+        <!-- Page heading -->
+        <div class="mb-10 border-b border-white/10 pb-6">
+            <a href="/admin/dashboard"
+               class="mb-5 inline-block text-sm text-gray-400 transition hover:text-white">
+                ← Back to dashboard
+            </a>
+
+            <h1 class="text-2xl font-medium tracking-tight sm:text-3xl">
+                Edit artwork
+            </h1>
+
+            <p class="mt-2 text-sm text-gray-400">
+                Make changes to your artwork details.
+            </p>
+        </div>
+
+        <% if (typeof error !== "undefined" && error) { %>
+            <p class="mb-6 text-sm text-red-400"><%= error %></p>
+        <% } %>
+
+        <form
+            action="/admin/artwork/edit/<%= artwork._id %>"
+            method="POST"
+            enctype="multipart/form-data"
+            class="grid grid-cols-1 gap-10 md:grid-cols-[1fr_300px]"
+        >
+
+            <!-- Form fields -->
+            <div class="space-y-6">
+
+                <div>
+                    <label for="title" class="mb-2 block text-sm text-gray-300">
+                        Artwork title
+                    </label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        value="<%= artwork.title %>"
+                        required
+                        class="w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-black outline-none transition focus:border-[#E8C547]"
+                    >
+                </div>
+
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <div>
+                        <label for="category" class="mb-2 block text-sm text-gray-300">
+                            Category
+                        </label>
+                        <input
+                            type="text"
+                            id="category"
+                            name="category"
+                            value="<%= artwork.category %>"
+                            required
+                            class="w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-black outline-none transition focus:border-[#E8C547]"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="year" class="mb-2 block text-sm text-gray-300">
+                            Year
+                        </label>
+                        <input
+                            type="number"
+                            id="year"
+                            name="year"
+                            value="<%= artwork.year %>"
+                            required
+                            class="w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-black outline-none transition focus:border-[#E8C547]"
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label for="description" class="mb-2 block text-sm text-gray-300">
+                        Description
+                    </label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        required
+                        class="w-full resize-y border border-white/15 bg-transparent px-4 py-3 text-sm text-black outline-none transition focus:border-[#E8C547]"
+                    ><%= artwork.description %></textarea>
+                </div>
+
+                <div class="border-t border-white/10 pt-6">
+                    <label for="image" class="mb-2 block text-sm text-gray-300">
+                        Replace image
+                    </label>
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept="image/jpeg,image/png,image/webp"
+                        class="block w-full text-sm text-gray-400 file:mr-4 file:border-0 file:bg-white/10 file:px-4 file:py-2.5 file:text-sm file:text-white hover:file:bg-white/15"
+                    >
+                    <p class="mt-2 text-xs text-gray-500">
+                        Leave empty to keep the current image.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-5 border-t border-white/10 pt-6">
+                    <button
+                        type="submit"
+                        class="bg-[#E8C547] px-6 py-3 text-sm font-medium text-black transition hover:bg-[#d5b43e]"
+                    >
+                        Save changes
+                    </button>
+
+                    <a
+                        href="/admin/dashboard"
+                        class="text-sm text-gray-400 transition hover:text-white"
+                    >
+                        Cancel
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Current image -->
+            <aside>
+                <p class="mb-3 text-sm text-gray-300">Current artwork</p>
+
+                <img
+                    src="<%= artwork.image %>"
+                    alt="<%= artwork.title %>"
+                    class="w-full bg-[#1b1b1b] object-contain"
+                    style="max-height: 580px;"
+                >
+
+                <p class="mt-3 text-xs text-gray-500">
+                    This image is currently displayed in your gallery.
+                </p>
+            </aside>
+
+        </form>
+    </main>
+
+</body>
+</html>

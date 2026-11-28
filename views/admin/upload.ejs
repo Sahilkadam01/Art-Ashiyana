@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Artwork | ArtAshiyana</title>
+    <link rel="stylesheet" href="/output.css">
+</head>
+
+<body class="min-h-screen bg-black text-white">
+
+    <%- include("../partials/nav") %>
+
+    <main class="mx-auto max-w-4xl px-5 py-16">
+
+        <div class="mx-auto w-full max-w-xl rounded-2xl border border-white/10 bg-[#111] p-7 sm:p-10">
+
+            <div class="mb-8">
+                <p class="mb-3 text-xs uppercase tracking-[0.3em] text-yellow-400">
+                    ArtAshiyana Admin
+                </p>
+
+                <h1 class="text-3xl font-semibold sm:text-4xl">
+                    Upload Artwork
+                </h1>
+
+                <p class="mt-3 text-sm text-gray-400">
+                    Add artwork details and upload an image to your gallery.
+                </p>
+            </div>
+
+            <% if (error) { %>
+                <div class="mb-5 rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form
+                action="/admin/artwork/add"
+                method="POST"
+                enctype="multipart/form-data"
+                class="space-y-5"
+            >
+
+                <!-- Title -->
+                <div>
+                    <label class="mb-2 block text-sm text-gray-300">
+                        Artwork Title
+                    </label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        required
+                        placeholder="Enter artwork title"
+                        class="w-full rounded-lg border border-white/10 bg-black px-4 py-3 text-white outline-none focus:border-yellow-400"
+                    >
+                </div>
+
+                <!-- Category -->
+                <div>
+                    <label class="mb-2 block text-sm text-gray-300">
+                        Category
+                    </label>
+
+                    <input
+                        type="text"
+                        name="category"
+                        required
+                        placeholder="e.g. Painting, Abstract, Portrait"
+                        class="w-full rounded-lg border border-white/10 bg-black px-4 py-3 text-white outline-none focus:border-yellow-400"
+                    >
+                </div>
+
+                <!-- Year -->
+                <div>
+                    <label class="mb-2 block text-sm text-gray-300">
+                        Year
+                    </label>
+
+                    <input
+                        type="number"
+                        name="year"
+                        required
+                        min="1900"
+                        max="2100"
+                        placeholder="Enter artwork year"
+                        class="w-full rounded-lg border border-white/10 bg-black px-4 py-3 text-white outline-none focus:border-yellow-400"
+                    >
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label class="mb-2 block text-sm text-gray-300">
+                        Description
+                    </label>
+
+                    <textarea
+                        name="description"
+                        required
+                        rows="4"
+                        placeholder="Describe the artwork..."
+                        class="w-full resize-none rounded-lg border border-white/10 bg-black px-4 py-3 text-white outline-none focus:border-yellow-400"
+                    ></textarea>
+                </div>
+
+                <!-- Image -->
+                <div>
+                    <label class="mb-2 block text-sm text-gray-300">
+                        Artwork Image
+                    </label>
+
+                    <label
+                        for="image"
+                        class="flex min-h-56 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-black px-5 py-8 text-center transition hover:border-yellow-400"
+                    >
+                        <img
+                            id="preview"
+                            class="mb-4 hidden max-h-64 rounded-lg object-contain"
+                            alt="Artwork preview"
+                        >
+
+                        <div id="uploadText">
+                            <div class="mb-4 text-4xl text-yellow-400">+</div>
+
+                            <p class="font-medium">
+                                Click to choose artwork
+                            </p>
+
+                            <p class="mt-2 text-xs text-gray-500">
+                                JPG, PNG or WEBP
+                            </p>
+                        </div>
+                    </label>
+
+                    <input
+                        type="file"
+                        name="image"
+                        id="image"
+                        accept="image/jpeg,image/png,image/webp"
+                        required
+                        class="hidden"
+                    >
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex flex-col gap-3 sm:flex-row">
+
+                    <button
+                        type="submit"
+                        class="flex-1 rounded-lg bg-yellow-400 px-6 py-3 font-semibold text-black transition hover:bg-yellow-300"
+                    >
+                        Upload Artwork
+                    </button>
+
+                    <a
+                        href="/admin/dashboard"
+                        class="rounded-lg border border-white/15 px-6 py-3 text-center text-gray-300 transition hover:bg-white/10"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <%- include("../partials/footer") %>
+
+    <script>
+        const imageInput = document.getElementById("image");
+        const preview = document.getElementById("preview");
+        const uploadText = document.getElementById("uploadText");
+
+        imageInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) return;
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                alert("Please select a JPG, PNG or WEBP image.");
+
+                this.value = "";
+                preview.classList.add("hidden");
+                uploadText.classList.remove("hidden");
+
+                return;
+            }
+
+            preview.src = URL.createObjectURL(file);
+            preview.classList.remove("hidden");
+            uploadText.classList.add("hidden");
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+
+const express = require("express");
+const app = express();
+
+const rootdir = require("./utils/pathutils");
+const path = require("path");
+const session = require("express-session");
+const MongoStore = require("connect-mongo");
+const bcrypt = require("bcryptjs");
+
+require("dotenv").config({
+    path: path.join(__dirname, ".env"),
+});
+
+const connectDB = require("./config/database");
+const Admin = require("./models/Admin");
+
+const galleryRoutes = require("./routes/galleryRoute");
+const adminRoutes = require("./routes/adminRoute");
+
+const PORT = process.env.PORT || 3001;
+
+// Validate environment variables
+const requiredEnv = [
+    "MONGO_URI",
+    "SESSION_SECRET",
+    "ADMIN_EMAIL",
+    "ADMIN_PASSWORD",
+    "CLOUDINARY_CLOUD_NAME",
+    "CLOUDINARY_API_KEY",
+    "CLOUDINARY_API_SECRET",
+];
+
+for (const key of requiredEnv) {
+    if (!process.env[key]) {
+        throw new Error(`Missing environment variable: ${key}`);
+    }
+}
+
+// EJS configuration
+app.set("view engine", "ejs");
+app.set("views", path.join(rootdir, "views"));
+
+// Vercel proxy configuration
+app.set("trust proxy", 1);
+
+// Middleware
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+
+// Static files
+app.use(express.static(path.join(rootdir, "public")));
+
+// Session configuration
+app.use(
+    session({
+        name: "artashiyana.sid",
+        secret: process.env.SESSION_SECRET,
+        resave: false,
+        saveUninitialized: false,
+
+        store: MongoStore.create({
+            mongoUrl: process.env.MONGO_URI,
+            collectionName: "sessions",
+        }),
+
+        cookie: {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 1000 * 60 * 60 * 24,
+        },
+    })
+);
+
+// Create initial admin account
+const createAdmin = async () => {
+    const email = process.env.ADMIN_EMAIL.trim().toLowerCase();
+
+    const existingAdmin = await Admin.findOne({ email });
+
+    if (existingAdmin) {
+        return;
+    }
+
+    const hashedPassword = await bcrypt.hash(
+        process.env.ADMIN_PASSWORD,
+        12
+    );
+
+    await Admin.create({
+        email,
+        password: hashedPassword,
+    });
+
+    console.log("Initial admin account created.");
+};
+
+// Serverless initialization
+let initializationPromise;
+
+const initializeApp = async () => {
+    await connectDB();
+    await createAdmin();
+};
+
+app.use(async (req, res, next) => {
+    try {
+        if (!initializationPromise) {
+            initializationPromise = initializeApp();
+        }
+
+        await initializationPromise;
+        next();
+
+    } catch (error) {
+        initializationPromise = null;
+        console.error("Initialization error:", error);
+        next(error);
+    }
+});
+
+// Routes
+app.use("/", galleryRoutes);
+app.use("/admin", adminRoutes);
+
+// 404
+app.use((req, res) => {
+    res.status(404).send("404 - Page not found");
+});
+
+// Error handler
+app.use((error, req, res, next) => {
+    console.error(error);
+
+    if (error instanceof require("multer").MulterError) {
+        return res.status(400).send(
+            error.code === "LIMIT_FILE_SIZE"
+                ? "Image must be smaller than 5 MB."
+                : "Image upload failed."
+        );
+    }
+
+    if (error.message?.includes("Only JPG")) {
+        return res.status(400).send(error.message);
+    }
+
+    res.status(500).send("Something went wrong.");
+});
+
+// Local development
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`ArtAshiyana running at http://localhost:${PORT}`);
+    });
+}
+
+// Vercel
+module.exports = app;

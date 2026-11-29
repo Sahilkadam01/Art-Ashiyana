@@ -9,7 +9,7 @@ const MongoStore = require("connect-mongo");
 const bcrypt = require("bcryptjs");
 
 require("dotenv").config({
-    path: path.join(__dirname, ".env"),
+    path: path.join(rootdir, ".env"),
 });
 
 const connectDB = require("./config/database");

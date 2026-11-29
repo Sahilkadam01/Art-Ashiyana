@@ -9,7 +9,7 @@ const MongoStore = require("connect-mongo");
 const bcrypt = require("bcryptjs");
 
 require("dotenv").config({
-    path: path.join(rootdir, ".env"),
+    path: path.join(__dirname, ".env"),
 });
 
 const connectDB = require("./config/database");
@@ -39,7 +39,7 @@ for (const key of requiredEnv) {
 
 // EJS configuration
 app.set("view engine", "ejs");
-app.set("views", path.join(rootdir, "views"));
+app.set("views", path.join(__dirname, "views"));
 
 // Vercel proxy configuration
 app.set("trust proxy", 1);
@@ -49,7 +49,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 // Static files
-app.use(express.static(path.join(rootdir, "public")));
+app.use(express.static(path.join(__dirname, "public")));
 
 // Session configuration
 app.use(

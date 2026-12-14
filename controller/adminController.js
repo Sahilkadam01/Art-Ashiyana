@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 const Admin = require("../models/Admin");
 const Artwork = require("../models/Artwork");
 const bcrypt = require("bcryptjs");
@@ -8,6 +9,14 @@ const rootdir=require('../utils/pathutils')
 
 
 const uploadDirectory = path.join(rootdir, "../uploads");
+=======
+
+const Admin = require("../models/Admin");
+const Artwork = require("../models/Artwork");
+const bcrypt = require("bcryptjs");
+const cloudinary = require("../config/cloudinary");
+const uploadImage = require("../utils/uploadImage");
+>>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
 
 // Admin login page
 const getLogin = (req, res) => {
@@ -95,20 +104,42 @@ const getUploadPage = (req, res) => {
 };
 
 // Add artwork
+<<<<<<< HEAD
 
 
 const addArtwork = async (req, res) => {
     try {
+=======
+const addArtwork = async (req, res) => {
+    let uploadedImage;
+
+    try {
+        const { title, category, year, description } = req.body;
+
+>>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
         if (!req.file) {
             return res.status(400).send("Please select an image.");
         }
 
+<<<<<<< HEAD
         const artwork = new Artwork({
             image: `/uploads/${req.file.filename}`
+=======
+        uploadedImage = await uploadImage(req.file);
+
+        const artwork = new Artwork({
+            image: uploadedImage.secure_url,
+            imagePublicId: uploadedImage.public_id,
+            title,
+            category,
+            year,
+            description,
+>>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
         });
 
         await artwork.save();
 
+<<<<<<< HEAD
         return res.redirect("/admin/dashboard?success=Artwork-uploaded");
 
     } catch (error) {
@@ -122,6 +153,90 @@ const addArtwork = async (req, res) => {
 };
 
 
+=======
+        res.redirect("/admin/dashboard?success=Artwork-uploaded");
+
+    } catch (error) {
+        if (uploadedImage?.public_id) {
+            await cloudinary.uploader.destroy(uploadedImage.public_id)
+                .catch(console.error);
+        }
+
+        console.error("Artwork Upload Error:", error);
+        res.status(500).send("Unable to upload artwork.");
+    }
+};
+
+// Edit artwork page
+const getEditPage = async (req, res) => {
+    try {
+        const artwork = await Artwork.findById(req.params.id);
+
+        if (!artwork) {
+            return res.status(404).send("Artwork not found.");
+        }
+
+        res.render("admin/edit", {
+            artwork,
+            error: null,
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).send("Unable to load edit page.");
+    }
+};
+
+// Edit artwork
+const editArtwork = async (req, res) => {
+    let uploadedImage;
+
+    try {
+        const { title, category, year, description } = req.body;
+
+        const artwork = await Artwork.findById(req.params.id);
+
+        if (!artwork) {
+            return res.status(404).send("Artwork not found.");
+        }
+
+        artwork.title = title;
+        artwork.category = category;
+        artwork.year = year;
+        artwork.description = description;
+
+        if (req.file) {
+            uploadedImage = await uploadImage(req.file);
+
+            const oldImagePublicId = artwork.imagePublicId;
+
+            artwork.image = uploadedImage.secure_url;
+            artwork.imagePublicId = uploadedImage.public_id;
+
+            await artwork.save();
+
+            if (oldImagePublicId) {
+                await cloudinary.uploader.destroy(oldImagePublicId)
+                    .catch(console.error);
+            }
+
+        } else {
+            await artwork.save();
+        }
+
+        res.redirect("/admin/dashboard?success=Artwork-updated");
+
+    } catch (error) {
+        if (uploadedImage?.public_id) {
+            await cloudinary.uploader.destroy(uploadedImage.public_id)
+                .catch(console.error);
+        }
+
+        console.error("Artwork Update Error:", error);
+        res.status(500).send("Unable to update artwork.");
+    }
+};
+>>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
 
 // Delete artwork
 const deleteArtwork = async (req, res) => {
@@ -134,6 +249,7 @@ const deleteArtwork = async (req, res) => {
 
         await Artwork.findByIdAndDelete(artwork._id);
 
+<<<<<<< HEAD
         const filename = path.basename(artwork.image);
         const imagePath = path.join(uploadDirectory, filename);
 
@@ -147,6 +263,16 @@ const deleteArtwork = async (req, res) => {
 
     } catch (error) {
         console.error(error);
+=======
+        if (artwork.imagePublicId) {
+            await cloudinary.uploader.destroy(artwork.imagePublicId);
+        }
+
+        res.redirect("/admin/dashboard?success=Artwork-deleted");
+
+    } catch (error) {
+        console.error("Artwork Delete Error:", error);
+>>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
         res.status(500).send("Unable to delete artwork.");
     }
 };
@@ -168,7 +294,16 @@ module.exports = {
     postLogin,
     getDashboard,
     getUploadPage,
+<<<<<<< HEAD
     addArtwork,
     deleteArtwork,
     logout,
 };
+=======
+    getEditPage,
+    addArtwork,
+    editArtwork,
+    deleteArtwork,
+    logout,
+};
+>>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b

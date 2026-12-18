@@ -5,12 +5,6 @@ const artworkSchema = new mongoose.Schema(
     {
         image: {
             type: String,
-<<<<<<< HEAD
-            required: true
-        }
-    },
-    { timestamps: true }
-=======
             required: true,
         },
         imagePublicId: {
@@ -40,7 +34,6 @@ const artworkSchema = new mongoose.Schema(
     {
         timestamps: true,
     }
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
 );
 
 module.exports = mongoose.model("Artwork", artworkSchema);

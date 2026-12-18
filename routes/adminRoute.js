@@ -3,10 +3,6 @@ const express = require("express");
 const router = express.Router();
 
 const adminController = require("../controller/adminController");
-<<<<<<< HEAD
-
-=======
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
 const isAdmin = require("../middleware/auth");
 const upload = require("../middleware/upload");
 
@@ -38,8 +34,6 @@ router.post(
     adminController.addArtwork
 );
 
-<<<<<<< HEAD
-=======
 // Edit artwork page
 router.get(
     "/artwork/edit/:id",
@@ -55,7 +49,6 @@ router.post(
     adminController.editArtwork
 );
 
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
 // Delete artwork
 router.post(
     "/artwork/delete/:id",

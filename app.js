@@ -1,67 +1,27 @@
-<<<<<<< HEAD
-const express =require('express')
-const app= express()
-const rootdir=require('./utils/pathutils')
-const path =require('path')
-const fs = require("fs");
-const mongoose = require("mongoose");
-=======
 
 const express = require("express");
-const app = express();
-
-const rootdir = require("./utils/pathutils");
 const path = require("path");
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
 const session = require("express-session");
 const MongoStore = require("connect-mongo");
 const bcrypt = require("bcryptjs");
+const multer = require("multer");
 
-<<<<<<< HEAD
-require("dotenv").config();
-=======
 require("dotenv").config({
     path: path.join(__dirname, ".env"),
 });
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
 
-const connectDB = require("./config/database");
-const Admin = require("./models/Admin");
-
-const galleryRoutes = require("./routes/galleryRoute");
-const adminRoutes = require("./routes/adminRoute");
-
-<<<<<<< HEAD
-
+const app = express();
 const PORT = process.env.PORT || 3001;
 
-if (!process.env.MONGO_URI ||
-    !process.env.SESSION_SECRET ||
-    !process.env.ADMIN_EMAIL ||
-    !process.env.ADMIN_PASSWORD) {
-    throw new Error("Missing required environment variables in .env");
-}
+// -----------------------------------
+// ENVIRONMENT VARIABLES
+// -----------------------------------
 
-if (!fs.existsSync(path.join(rootdir, "uploads"))) {
-    fs.mkdirSync(path.join(rootdir, "uploads"), { recursive: true });
-}
-
-// View engine
-app.set("view engine", "ejs");
-app.set("views", path.join(rootdir, "views"));
-
-=======
-const PORT = process.env.PORT || 3001;
-
-// Validate environment variables
 const requiredEnv = [
     "MONGO_URI",
     "SESSION_SECRET",
     "ADMIN_EMAIL",
     "ADMIN_PASSWORD",
-    "CLOUDINARY_CLOUD_NAME",
-    "CLOUDINARY_API_KEY",
-    "CLOUDINARY_API_SECRET",
 ];
 
 for (const key of requiredEnv) {
@@ -70,28 +30,47 @@ for (const key of requiredEnv) {
     }
 }
 
-// EJS configuration
+// -----------------------------------
+// DATABASE AND MODELS
+// -----------------------------------
+
+const connectDB = require("./config/database");
+const Admin = require("./models/Admin");
+
+// -----------------------------------
+// ROUTES
+// -----------------------------------
+
+const galleryRoutes = require("./routes/galleryRoute");
+const adminRoutes = require("./routes/adminRoute");
+
+// -----------------------------------
+// EJS CONFIGURATION
+// -----------------------------------
+
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-// Vercel proxy configuration
 app.set("trust proxy", 1);
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
 
-// Middleware
+// -----------------------------------
+// MIDDLEWARE
+// -----------------------------------
+
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-<<<<<<< HEAD
-app.use(express.static(path.join(rootdir, "public")));
-
-app.use("/uploads", express.static(path.join(rootdir, "uploads")));
-=======
-// Static files
 app.use(express.static(path.join(__dirname, "public")));
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
 
-// Session configuration
+app.use(
+    "/uploads",
+    express.static(path.join(__dirname, "uploads"))
+);
+
+// -----------------------------------
+// SESSION CONFIGURATION
+// -----------------------------------
+
 app.use(
     session({
         name: "artashiyana.sid",
@@ -113,17 +92,17 @@ app.use(
     })
 );
 
-// Create initial admin account
+// -----------------------------------
+// CREATE INITIAL ADMIN
+// -----------------------------------
+
 const createAdmin = async () => {
     const email = process.env.ADMIN_EMAIL.trim().toLowerCase();
 
     const existingAdmin = await Admin.findOne({ email });
 
     if (existingAdmin) {
-<<<<<<< HEAD
         console.log("Admin account already exists.");
-=======
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
         return;
     }
 
@@ -140,9 +119,10 @@ const createAdmin = async () => {
     console.log("Initial admin account created.");
 };
 
-<<<<<<< HEAD
-=======
-// Serverless initialization
+// -----------------------------------
+// DATABASE INITIALIZATION
+// -----------------------------------
+
 let initializationPromise;
 
 const initializeApp = async () => {
@@ -161,31 +141,36 @@ app.use(async (req, res, next) => {
 
     } catch (error) {
         initializationPromise = null;
+
         console.error("Initialization error:", error);
+
         next(error);
     }
 });
 
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
-// Routes
+// -----------------------------------
+// APPLICATION ROUTES
+// -----------------------------------
+
 app.use("/", galleryRoutes);
 app.use("/admin", adminRoutes);
 
-<<<<<<< HEAD
-app.use("/admin", require("./routes/adminRoute"));
+// -----------------------------------
+// 404 HANDLER
+// -----------------------------------
 
-=======
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
-// 404
 app.use((req, res) => {
     res.status(404).send("404 - Page not found");
 });
 
-// Error handler
-app.use((error, req, res, next) => {
-    console.error(error);
+// -----------------------------------
+// ERROR HANDLER
+// -----------------------------------
 
-    if (error instanceof require("multer").MulterError) {
+app.use((error, req, res, next) => {
+    console.error("Application error:", error);
+
+    if (error instanceof multer.MulterError) {
         return res.status(400).send(
             error.code === "LIMIT_FILE_SIZE"
                 ? "Image must be smaller than 5 MB."
@@ -200,31 +185,18 @@ app.use((error, req, res, next) => {
     res.status(500).send("Something went wrong.");
 });
 
-<<<<<<< HEAD
-// Start server
-const startServer = async () => {
-    try {
-        await connectDB();
-        await createAdmin();
+// -----------------------------------
+// LOCAL DEVELOPMENT
+// -----------------------------------
 
-        app.listen(PORT, () => {
-            console.log(`ArtAshiyana running at http://localhost:${PORT}`);
-        });
-    } catch (error) {
-        console.error("Server startup failed:", error);
-        process.exit(1);
-    }
-};
-
-startServer();
-=======
-// Local development
 if (require.main === module) {
     app.listen(PORT, () => {
         console.log(`ArtAshiyana running at http://localhost:${PORT}`);
     });
 }
 
-// Vercel
+// -----------------------------------
+// VERCEL EXPORT
+// -----------------------------------
+
 module.exports = app;
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b

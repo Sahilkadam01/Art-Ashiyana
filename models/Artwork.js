@@ -13,22 +13,22 @@ const artworkSchema = new mongoose.Schema(
         },
         title: {
             type: String,
-            required: true,
             trim: true,
+            default: "",
         },
         category: {
             type: String,
-            required: true,
             trim: true,
+            default: "",
         },
         year: {
             type: Number,
-            required: true,
+            default: null,
         },
         description: {
             type: String,
-            required: true,
             trim: true,
+            default: "",
         },
     },
     {

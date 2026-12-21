@@ -1,5 +1,45 @@
+/* new common css start from here */
+#about
+  {
+    margin-top: 4%;
+  }
+
+  
+
+h1 {
+  color: #00ff00; /* shown if gradient text is not supported */
+  background-image: linear-gradient(to left, #00ff00 0%, #00ffff 64%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+#gallery
+{
+    padding-top: 5%;
+    height: 100vh;
+    overflow:hidden;
+}
+
+/* end here */
+
+/* nav title css start from here */
+
+ .title-text{
+  color: #d6d6d6; /* shown if gradient text is not supported */
+  background-image: radial-gradient(ellipse, #d6d6d6 15%, #000000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  width: fit-content; /* stretch the gradient across the text, not the whole line */
+}
+
+
+/* end here */
 
 /* gallery section css start form here */
+
 
 .artwork-popup {
     position: fixed;
@@ -244,12 +284,12 @@ body.popup-open {
 
 .artwork-arrows {
     position: absolute;
-    bottom: 5px;
+    bottom: 27%;
     left: 0;
     z-index: 5;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 35px;
     width: 100%;
 }
@@ -276,7 +316,7 @@ body.popup-open {
 }
 
 .artwork-arrow:hover:not(.disabled) svg {
-    fill: #eab308;
+       fill: #a09e99;
     transform: scale(1.12);
 }
 
@@ -314,7 +354,7 @@ body.popup-open {
 
 /* COUNTER */
 .artwork-counter {
-    display: flex;
+    display: none;
     align-items: center;
     gap: 9px;
     color: #a3a3a3;
@@ -336,11 +376,47 @@ body.popup-open {
    RESPONSIVE
 ========================================= */
 
+@media (768px <= width <= 1024px)
+{
+    #gallery
+    {
+        margin: 0 5%;
+    }
+}
+
+@media (768px <= width <=991px)
+{
+    .introduction h1
+{
+    font-size: 50px;
+}
+}
+
+@media (width>=768px)
+{
+    .intro .para
+    {
+        width:100%;
+        max-width:40%;
+
+    }
+}
+
 @media (max-width: 768px) {
+
+    #about,.intor-part{
+        text-align: center;
+    }
+
+footer .left-cont
+{
+    align-items:center;
+}
 
     .artwork-gallery {
         --image-size: min(390px, 72vw);
         height: 490px;
+        padding:3%;
     }
 
     .artwork-wrapper {
@@ -378,9 +454,15 @@ body.popup-open {
     }
 
     .artwork-arrows {
+        display: none;
         bottom: 0;
         gap: 25px;
     }
+
+    #gallery {
+   
+    margin: 0 5%;
+}
 }
 
 @media (max-width: 480px) {
@@ -388,6 +470,7 @@ body.popup-open {
     .artwork-gallery {
         --image-size: 78vw;
         height: 410px;
+        padding:4%;
     }
 
     .artwork-wrapper {

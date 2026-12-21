@@ -1219,7 +1219,7 @@ video {
 
 .text-gray-400 {
   --tw-text-opacity: 1;
-  color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+  color: white;
 }
 
 .text-gray-500 {
@@ -1385,17 +1385,17 @@ button {
 
 .hover\:bg-black:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
+  background-color:  rgb(146 145 143);
 }
 
 .hover\:bg-gallery-dark:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+  background-color:  rgb(146 145 143);
 }
 
 .hover\:bg-gallery-yellow:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(232 197 71 / var(--tw-bg-opacity, 1));
+  background-color: rgb(146 145 143);
 }
 
 .hover\:bg-white:hover {
@@ -1430,12 +1430,12 @@ button {
 
 .hover\:text-gallery-yellow:hover {
   --tw-text-opacity: 1;
-  color: rgb(232 197 71 / var(--tw-text-opacity, 1));
+  color: rgb(146 145 143);
 }
 
 .hover\:text-\[\#E8C547\]:hover {
   --tw-text-opacity: 1;
-  color: rgb(232 197 71 / var(--tw-text-opacity, 1));
+  color: rgb(146 145 143);
 }
 
 .focus\:border-\[\#E8C547\]:focus {

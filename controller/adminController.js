@@ -117,14 +117,23 @@ const addArtwork = async (req, res) => {
         res.redirect("/admin/dashboard?success=Artwork-uploaded");
 
     } catch (error) {
-        if (uploadedImage?.public_id) {
-            await cloudinary.uploader.destroy(uploadedImage.public_id)
-                .catch(console.error);
-        }
+    console.error("========== ARTWORK UPLOAD ERROR ==========");
+    console.error("Message:", error.message);
+    console.error("Name:", error.name);
+    console.error("HTTP Code:", error.http_code);
+    console.error("Full Error:", error);
+    console.error("===========================================");
 
-        console.error("Artwork Upload Error:", error);
-        res.status(500).send("Unable to upload artwork.");
+    if (uploadedImage?.public_id) {
+        await cloudinary.uploader
+            .destroy(uploadedImage.public_id)
+            .catch((cleanupError) => {
+                console.error("Cloudinary cleanup error:", cleanupError);
+            });
     }
+
+    res.status(500).send("Unable to upload artwork. Check server logs.");
+}
 };
 
 // Edit artwork page

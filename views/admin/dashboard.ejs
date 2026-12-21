@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,30 +9,35 @@
     <title>Admin Dashboard | ArtAshiyana</title>
 
     <link rel="stylesheet" href="/output.css">
+    <link rel="stylesheet" href="/login.css">
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap"
-          rel="stylesheet">
+        rel="stylesheet">
+
+    <!-- Image Compression Library -->
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+
 </head>
 
 <body class="bg-[#080808] text-white min-h-screen">
 
     <!-- HEADER -->
-
     <header class="border-b border-white/10 px-6 md:px-12 py-6 flex justify-between items-center">
 
         <a href="/" class="text-lg tracking-[0.2em] font-semibold">
-            ART<span class="text-[#E8C547]">/ASHIYANA</span>
+            <span class="title-text">ART/ASHIYANA</span>
         </a>
 
         <div class="flex items-center gap-4">
 
-            <a href="/" target="_blank"
-               class="text-sm text-gray-400 hover:text-[#E8C547] transition">
+            <a href="/" target="_blank" rel="noopener noreferrer"
+                class="text-sm text-gray-400 hover:text-[#E8C547] transition">
                 View Website
             </a>
 
             <form action="/admin/logout" method="POST">
-                <button class="border border-white/20 px-4 py-2 text-sm hover:bg-white hover:text-black transition">
+                <button type="submit"
+                    class="border border-white/20 px-4 py-2 text-sm hover:bg-white hover:text-black transition">
                     Logout
                 </button>
             </form>
@@ -44,8 +50,8 @@
     <main class="px-6 md:px-12 py-12 md:py-16 max-w-7xl mx-auto">
 
         <!-- PAGE TITLE -->
-
         <div class="mb-12">
+
             <p class="text-xs uppercase tracking-[0.3em] text-[#E8C547] mb-4">
                 Administration
             </p>
@@ -57,52 +63,69 @@
             <p class="text-gray-500 mt-4">
                 Add, view and manage the artwork displayed in your gallery.
             </p>
+
         </div>
 
 
-        <% if (success) { %>
+        <!-- SUCCESS MESSAGE -->
+        <% if (typeof success !== "undefined" && success) { %>
+
             <div class="bg-green-500/10 border border-green-500/20 text-green-400 px-5 py-4 mb-8 text-sm">
                 <%= success %>
             </div>
+
         <% } %>
 
 
         <!-- STATISTICS -->
-
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-12">
 
             <div class="bg-[#151515] border border-white/10 p-6">
-                <p class="text-sm text-gray-500">Total artworks</p>
+
+                <p class="text-sm text-gray-500">
+                    Total artworks
+                </p>
 
                 <h2 class="text-4xl font-serif mt-3">
                     <%= artworks.length %>
                 </h2>
+
             </div>
 
+
             <div class="bg-[#151515] border border-white/10 p-6">
-                <p class="text-sm text-gray-500">Latest upload</p>
+
+                <p class="text-sm text-gray-500">
+                    Latest upload
+                </p>
 
                 <h2 class="text-2xl font-serif mt-3">
                     <%= artworks.length ? artworks[0].title : "No uploads" %>
                 </h2>
+
             </div>
 
+
             <div class="bg-[#151515] border border-white/10 p-6">
-                <p class="text-sm text-gray-500">Gallery status</p>
+
+                <p class="text-sm text-gray-500">
+                    Gallery status
+                </p>
 
                 <h2 class="text-2xl font-serif mt-3 text-[#E8C547]">
                     <%= artworks.length ? "Active" : "Empty" %>
                 </h2>
+
             </div>
 
         </div>
 
 
         <!-- ADD ARTWORK FORM -->
-
         <section class="bg-[#151515] border border-white/10 p-6 md:p-10 mb-16">
 
             <div class="mb-8">
+
                 <p class="text-xs uppercase tracking-[0.3em] text-[#E8C547]">
                     New artwork
                 </p>
@@ -110,17 +133,21 @@
                 <h2 class="font-serif text-4xl mt-3">
                     Add to collection
                 </h2>
+
             </div>
 
 
-            <form action="/admin/artwork/add"
-                  method="POST"
-                  enctype="multipart/form-data"
-                  class="space-y-6">
+            <form
+                id="uploadForm"
+                action="/admin/artwork/add"
+                method="POST"
+                enctype="multipart/form-data"
+                class="space-y-6">
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
                     <div>
+
                         <label class="block text-sm text-gray-400 mb-2">
                             Artwork title
                         </label>
@@ -128,15 +155,15 @@
                         <input
                             type="text"
                             name="title"
-                            
                             maxlength="120"
                             placeholder="Enter artwork title"
-                            class="w-full bg-[#080808] border border-white/10 px-4 py-4 outline-none focus:border-[#E8C547]"
-                        >
+                            class="w-full bg-[#080808] border border-white/10 px-4 py-4 outline-none focus:border-[#E8C547]">
+
                     </div>
 
 
                     <div>
+
                         <label class="block text-sm text-gray-400 mb-2">
                             Category
                         </label>
@@ -144,14 +171,14 @@
                         <input
                             type="text"
                             name="category"
-                            
                             placeholder="Abstract, Painting, Canvas..."
-                            class="w-full bg-[#080808] border border-white/10 px-4 py-4 outline-none focus:border-[#E8C547]"
-                        >
+                            class="w-full bg-[#080808] border border-white/10 px-4 py-4 outline-none focus:border-[#E8C547]">
+
                     </div>
 
 
                     <div>
+
                         <label class="block text-sm text-gray-400 mb-2">
                             Year
                         </label>
@@ -159,55 +186,69 @@
                         <input
                             type="number"
                             name="year"
-                            
                             min="1000"
                             max="<%= new Date().getFullYear() + 1 %>"
                             value="<%= new Date().getFullYear() %>"
-                            class="w-full bg-[#080808] border border-white/10 px-4 py-4 outline-none focus:border-[#E8C547]"
-                        >
+                            class="w-full bg-[#080808] border border-white/10 px-4 py-4 outline-none focus:border-[#E8C547]">
+
                     </div>
 
 
+                    <!-- ARTWORK IMAGE -->
                     <div>
+
                         <label class="block text-sm text-gray-400 mb-2">
                             Artwork image
                         </label>
 
                         <input
                             type="file"
+                            id="image"
                             name="image"
                             accept="image/jpeg,image/png,image/webp"
                             required
-                            class="w-full bg-[#080808] border border-white/10 px-4 py-3 text-sm text-gray-400"
-                        >
+                            class="w-full bg-[#080808] border border-white/10 px-4 py-3 text-sm text-gray-400">
+
                         <p class="text-xs text-gray-600 mt-2">
                             JPG, PNG or WEBP. Maximum 5 MB.
                         </p>
+
+                        <p
+                            id="imageStatus"
+                            class="text-xs mt-2 text-[#E8C547]">
+                        </p>
+
                     </div>
 
                 </div>
 
 
+                <!-- DESCRIPTION -->
                 <div>
+
                     <label class="block text-sm text-gray-400 mb-2">
                         Description
                     </label>
 
                     <textarea
                         name="description"
-                        
                         maxlength="1000"
                         rows="4"
                         placeholder="Write something about this artwork..."
                         class="w-full bg-[#080808] border border-white/10 px-4 py-4 outline-none focus:border-[#E8C547] resize-none"
                     ></textarea>
+
                 </div>
 
 
+                <!-- SUBMIT BUTTON -->
                 <button
+                    id="submitButton"
                     type="submit"
                     class="bg-[#E8C547] text-black font-semibold px-8 py-4 hover:bg-white transition duration-300">
+
                     + Add Artwork
+
                 </button>
 
             </form>
@@ -216,12 +257,12 @@
 
 
         <!-- ARTWORK MANAGEMENT -->
-
         <section>
 
             <div class="flex justify-between items-end mb-8">
 
                 <div>
+
                     <p class="text-xs uppercase tracking-[0.3em] text-[#E8C547]">
                         Your collection
                     </p>
@@ -229,6 +270,7 @@
                     <h2 class="font-serif text-4xl mt-3">
                         All artworks
                     </h2>
+
                 </div>
 
                 <span class="text-sm text-gray-500">
@@ -241,6 +283,7 @@
             <% if (artworks.length === 0) { %>
 
                 <div class="border border-dashed border-white/20 p-12 text-center">
+
                     <h3 class="font-serif text-3xl">
                         Your gallery is empty.
                     </h3>
@@ -248,6 +291,7 @@
                     <p class="text-gray-500 mt-3">
                         Upload your first artwork to get started.
                     </p>
+
                 </div>
 
             <% } else { %>
@@ -259,12 +303,15 @@
                         <article class="bg-[#151515] border border-white/10 overflow-hidden">
 
                             <div class="aspect-[4/3] overflow-hidden bg-black">
+
                                 <img
                                     src="<%= artwork.image %>"
                                     alt="<%= artwork.title %>"
-                                    class="w-full h-full object-cover hover:scale-105 transition duration-500"
-                                >
+                                    loading="lazy"
+                                    class="w-full h-full object-cover hover:scale-105 transition duration-500">
+
                             </div>
+
 
                             <div class="p-5">
 
@@ -280,46 +327,43 @@
 
                                 </div>
 
+
                                 <h3 class="font-serif text-2xl mt-3">
                                     <%= artwork.title %>
                                 </h3>
+
 
                                 <p class="text-sm text-gray-500 mt-2 line-clamp-2">
                                     <%= artwork.description %>
                                 </p>
 
-<<<<<<< HEAD
-=======
+
+                                <!-- EDIT BUTTON -->
                                 <a
-                href="/admin/artwork/edit/<%= artwork._id %>"
-                class="flex items-center justify-center gap-2 px-4 py-3
-                       border border-[#E8C547]/50
-                       text-[#E8C547] text-sm font-medium
-                       hover:bg-[#E8C547] hover:text-black
-                       transition duration-300"
-            >
-                <span>✎</span>
-                Edit Artwork
-            </a>
+                                    href="/admin/artwork/edit/<%= artwork._id %>"
+                                    class="mt-5 flex items-center justify-center gap-2 px-4 py-3 border border-[#E8C547]/50 text-[#E8C547] text-sm font-medium hover:bg-[#E8C547] hover:text-black transition duration-300">
 
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
+                                    <span>✎</span>
+                                    Edit Artwork
 
+                                </a>
+
+
+                                <!-- DELETE BUTTON -->
                                 <form
                                     action="/admin/artwork/delete/<%= artwork._id %>"
                                     method="POST"
-                                    class="mt-6"
+                                    class="mt-3"
                                     onsubmit="return confirm('Are you sure you want to delete this artwork?')">
 
                                     <button
                                         type="submit"
                                         class="w-full border border-red-500/30 text-red-400 py-3 text-sm hover:bg-red-500 hover:text-white transition">
+
                                         Delete Artwork
+
                                     </button>
 
-<<<<<<< HEAD
-=======
-                                    
->>>>>>> 3e8ef74425c4d387142bf97095d1f82c5280214b
                                 </form>
 
                             </div>
@@ -335,6 +379,318 @@
         </section>
 
     </main>
+
+
+    <!-- IMAGE COMPRESSION SCRIPT -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const MAX_SIZE = 5 * 1024 * 1024;
+
+            const imageInput = document.getElementById("image");
+            const uploadForm = document.getElementById("uploadForm");
+            const imageStatus = document.getElementById("imageStatus");
+            const submitButton = document.getElementById("submitButton");
+
+            if (!imageInput || !uploadForm || !submitButton) {
+                console.error("Dashboard upload elements not found.");
+                return;
+            }
+
+            let readyToUpload = false;
+            let isProcessing = false;
+            let selectionId = 0;
+
+            function resetImage(message = "") {
+
+                imageInput.value = "";
+                imageStatus.textContent = message;
+
+                readyToUpload = false;
+                isProcessing = false;
+
+                submitButton.disabled = false;
+                submitButton.textContent = "+ Add Artwork";
+
+            }
+
+
+            // IMAGE SELECTION
+            imageInput.addEventListener("change", async function () {
+
+                const currentSelection = ++selectionId;
+                const file = this.files[0];
+
+                readyToUpload = false;
+                isProcessing = false;
+
+                submitButton.disabled = false;
+                submitButton.textContent = "+ Add Artwork";
+
+                imageStatus.textContent = "";
+
+                if (!file) return;
+
+
+                // CHECK FILE TYPE
+                const allowedTypes = [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ];
+
+                if (!allowedTypes.includes(file.type)) {
+
+                    alert("Only JPG, PNG and WEBP images are allowed.");
+
+                    resetImage("Invalid image format.");
+
+                    return;
+
+                }
+
+
+                const originalSize =
+                    (file.size / 1024 / 1024).toFixed(2);
+
+                console.log("Selected image:", file.name);
+                console.log("Original size:", originalSize, "MB");
+
+
+                // IF IMAGE IS ALREADY BELOW 5 MB
+                if (file.size <= MAX_SIZE) {
+
+                    readyToUpload = true;
+
+                    imageStatus.textContent =
+                        `Selected: ${file.name} (${originalSize} MB)`;
+
+                    return;
+
+                }
+
+
+                // ASK USER FOR COMPRESSION
+                const confirmed = window.confirm(
+
+                    `Your selected image is ${originalSize} MB.\n\n` +
+                    "The maximum allowed size is 5 MB.\n\n" +
+                    "Would you like to compress this image?"
+
+                );
+
+
+                if (currentSelection !== selectionId) return;
+
+
+                // USER CANCELLED
+                if (!confirmed) {
+
+                    resetImage("Image selection cancelled.");
+
+                    return;
+
+                }
+
+
+                // CHECK COMPRESSION LIBRARY
+                if (typeof window.imageCompression !== "function") {
+
+                    alert(
+                        "Image compression library could not load. " +
+                        "Please refresh the page and try again."
+                    );
+
+                    resetImage("Compression library unavailable.");
+
+                    return;
+
+                }
+
+
+                isProcessing = true;
+
+                submitButton.disabled = true;
+                submitButton.textContent = "Compressing Image...";
+
+                imageStatus.textContent =
+                    "Compressing your image. Please wait...";
+
+
+                try {
+
+                    // COMPRESS IMAGE
+                    const compressedFile = await window.imageCompression(file, {
+
+                        maxSizeMB: 4.5,
+                        maxWidthOrHeight: 10000,
+                        initialQuality: 0.85,
+                        maxIteration: 20,
+                        useWebWorker: false,
+                        fileType: file.type
+
+                    });
+
+
+                    if (currentSelection !== selectionId) return;
+
+
+                    console.log(
+                        "Compressed size:",
+                        (compressedFile.size / 1024 / 1024).toFixed(2),
+                        "MB"
+                    );
+
+
+                    // CHECK FINAL SIZE
+                    if (compressedFile.size > MAX_SIZE) {
+
+                        throw new Error(
+                            "Unable to reduce this image below 5 MB. Please select another image."
+                        );
+
+                    }
+
+
+                    // CREATE COMPRESSED FILE
+                    const finalFile = new File(
+
+                        [compressedFile],
+
+                        file.name,
+
+                        {
+                            type: compressedFile.type,
+                            lastModified: Date.now()
+                        }
+
+                    );
+
+
+                    // REPLACE ORIGINAL FILE
+                    const dataTransfer = new DataTransfer();
+
+                    dataTransfer.items.add(finalFile);
+
+                    imageInput.files = dataTransfer.files;
+
+
+                    const uploadedFile = imageInput.files[0];
+
+
+                    if (!uploadedFile || uploadedFile.size > MAX_SIZE) {
+
+                        throw new Error(
+                            "Unable to replace the original image."
+                        );
+
+                    }
+
+
+                    readyToUpload = true;
+
+
+                    const finalSize =
+                        (uploadedFile.size / 1024 / 1024).toFixed(2);
+
+
+                    imageStatus.textContent =
+                        `Image compressed successfully: ${finalSize} MB`;
+
+
+                    alert(
+
+                        "Image compressed successfully!\n\n" +
+                        `Original size: ${originalSize} MB\n` +
+                        `New size: ${finalSize} MB`
+
+                    );
+
+
+                } catch (error) {
+
+                    console.error("Image compression error:", error);
+
+                    if (currentSelection === selectionId) {
+
+                        alert(error.message);
+
+                        resetImage(
+                            "Image compression failed. Please select another image."
+                        );
+
+                    }
+
+                } finally {
+
+                    if (currentSelection === selectionId) {
+
+                        isProcessing = false;
+
+                        submitButton.disabled = false;
+                        submitButton.textContent = "+ Add Artwork";
+
+                    }
+
+                }
+
+            });
+
+
+            // FORM SUBMISSION VALIDATION
+            uploadForm.addEventListener("submit", function (event) {
+
+                const file = imageInput.files[0];
+
+
+                if (!file) {
+
+                    event.preventDefault();
+
+                    alert("Please select an artwork image.");
+
+                    return;
+
+                }
+
+
+                if (isProcessing || !readyToUpload) {
+
+                    event.preventDefault();
+
+                    alert("Please wait until image compression is complete.");
+
+                    return;
+
+                }
+
+
+                if (file.size > MAX_SIZE) {
+
+                    event.preventDefault();
+
+                    alert("Image must be smaller than 5 MB.");
+
+                    resetImage();
+
+                    return;
+
+                }
+
+
+                console.log(
+                    "Uploading image:",
+                    file.name,
+                    (file.size / 1024 / 1024).toFixed(2),
+                    "MB"
+                );
+
+            });
+
+        });
+
+    </script>
 
 </body>
 </html>

@@ -1,146 +1,129 @@
-
 <!-- GALLERY SECTION -->
 <section id="gallery" class="px-3 pb-16 sm:px-6 md:px-10 lg:px-12 lg:pb-24">
 
     <div class="mx-auto max-w-7xl">
 
-        <!-- SECTION HEADING -->
-        <div class="mb-8 flex flex-col justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end">
 
-            <div>
-                <p class="mb-3 text-xs uppercase tracking-[0.3em] text-yellow-500">
-                    The collection
-                </p>
 
-                <h2 class="font-['Cormorant_Garamond'] text-4xl sm:text-5xl md:text-6xl">
-                    Selected Artwork
-                </h2>
-            </div>
+        <% if (artworks && artworks.length> 0) { %>
 
-            <p class="max-w-sm text-sm leading-6 text-neutral-500">
-                Explore the collection and discover the stories
-                behind every artwork.
-            </p>
 
-        </div>
+            <!-- 3D COVERFLOW GALLERY -->
+            <div class="artwork-gallery">
 
-        <% if (artworks && artworks.length > 0) { %>
+                <div id="slider" class="artwork-slider">
 
-           
-<!-- 3D COVERFLOW GALLERY -->
-<div class="artwork-gallery">
+                    <% artworks.forEach((artwork, index)=> { %>
 
-    <div id="slider" class="artwork-slider">
+                        <div id="image_<%= index %>" class="artwork-wrapper <%= index === 0 ? 'selected' : '' %>"
+                            data-index="<%= index %>">
 
-        <% artworks.forEach((artwork, index) => { %>
+                            <!-- ARTWORK IMAGE -->
+                            <img src="<%= artwork.image %>" alt="<%= artwork.title %>"
+                                loading="<%= index === 0 ? 'eager' : 'lazy' %>">
 
-            <div
-                id="image_<%= index %>"
-                class="artwork-wrapper <%= index === 0 ? 'selected' : '' %>"
-                data-index="<%= index %>"
-            >
+                            <!-- MIRRORED REFLECTION -->
+                            <img src="<%= artwork.image %>" alt="" aria-hidden="true" class="artwork-reflection">
 
-                <!-- ARTWORK IMAGE -->
-                <img
-                    src="<%= artwork.image %>"
-                    alt="<%= artwork.title %>"
-                    loading="<%= index === 0 ? 'eager' : 'lazy' %>"
-                >
+                            <!-- ARTWORK INFORMATION -->
+                            <!-- ARTWORK INFORMATION -->
+                            <% if (artwork.category || artwork.title || artwork.year) { %>
 
-                <!-- MIRRORED REFLECTION -->
-                <img
-                    src="<%= artwork.image %>"
-                    alt=""
-                    aria-hidden="true"
-                    class="artwork-reflection"
-                >
+                                <div class="artwork-caption">
 
-                <!-- ARTWORK INFORMATION -->
-                <div class="artwork-caption">
-                    <p><%= artwork.category %></p>
-                    <h3><%= artwork.title %></h3>
-                    <span><%= artwork.year %></span>
+                                    <% if (artwork.category) { %>
+                                        <p>
+                                            <%= artwork.category %>
+                                        </p>
+                                        <% } %>
+
+                                            <% if (artwork.title) { %>
+                                                <h3>
+                                                    <%= artwork.title %>
+                                                </h3>
+                                                <% } %>
+
+                                                    <% if (artwork.year) { %>
+                                                        <span>
+                                                            <%= artwork.year %>
+                                                        </span>
+                                                        <% } %>
+
+                                </div>
+
+                                <% } %>
+
+                        </div>
+
+                        <% }) %>
+
+                </div>
+
+                <!-- NAVIGATION ARROWS -->
+                <div class="artwork-arrows">
+
+                    <button type="button" id="galleryLeft" class="artwork-arrow left disabled"
+                        aria-label="Previous artwork">
+                        <svg viewBox="0 0 512 512">
+                            <path
+                                d="M256 504C119 504 8 393 8 256S119 8 256 8s248 111 248 248-111 248-248 248zM142.1 273l135.5 135.5c9.4 9.4 24.6 9.4 33.9 0l17-17c9.4-9.4 9.4-24.6 0-33.9L226.9 256l101.6-101.6c9.4-9.4 9.4-24.6 0-33.9l-17-17c-9.4-9.4-24.6-9.4-33.9 0L142.1 239c-9.4 9.4-9.4 24.6 0 34z" />
+                        </svg>
+                    </button>
+
+                    <div class="artwork-counter">
+                        <span id="coverflowCounter">01</span>
+                        <span class="counter-divider">/</span>
+                        <span>
+                            <%= String(artworks.length).padStart(2, '0' ) %>
+                        </span>
+                    </div>
+
+                    <button type="button" id="galleryRight" class="artwork-arrow right" aria-label="Next artwork">
+                        <svg viewBox="0 0 512 512">
+                            <path
+                                d="M256 8c137 0 248 111 248 248S393 504 256 504 8 393 8 256 119 8 256 8zm113.9 231L234.4 103.5c-9.4-9.4-24.6-9.4-33.9 0l-17 17c-9.4 9.4-9.4 24.6 0 33.9L285.1 256 183.5 357.6c-9.4 9.4-9.4 24.6 0 33.9l17 17c9.4 9.4 24.6 9.4 33.9 0L369.9 273c9.4-9.4 9.4-24.6 0-34z" />
+                        </svg>
+                    </button>
+
                 </div>
 
             </div>
 
-        <% }) %>
+            <div class="artwork-popup" id="artworkPopup">
+                <button class="popup-close" id="popupClose" aria-label="Close popup">
+                    &times;
+                </button>
 
-    </div>
-
-    <!-- NAVIGATION ARROWS -->
-    <div class="artwork-arrows">
-
-        <button
-            type="button"
-            id="galleryLeft"
-            class="artwork-arrow left disabled"
-            aria-label="Previous artwork"
-        >
-            <svg viewBox="0 0 512 512">
-                <path d="M256 504C119 504 8 393 8 256S119 8 256 8s248 111 248 248-111 248-248 248zM142.1 273l135.5 135.5c9.4 9.4 24.6 9.4 33.9 0l17-17c9.4-9.4 9.4-24.6 0-33.9L226.9 256l101.6-101.6c9.4-9.4 9.4-24.6 0-33.9l-17-17c-9.4-9.4-24.6-9.4-33.9 0L142.1 239c-9.4 9.4-9.4 24.6 0 34z"/>
-            </svg>
-        </button>
-
-        <div class="artwork-counter">
-            <span id="coverflowCounter">01</span>
-            <span class="counter-divider">/</span>
-            <span><%= String(artworks.length).padStart(2, '0') %></span>
-        </div>
-
-        <button
-            type="button"
-            id="galleryRight"
-            class="artwork-arrow right"
-            aria-label="Next artwork"
-        >
-            <svg viewBox="0 0 512 512">
-                <path d="M256 8c137 0 248 111 248 248S393 504 256 504 8 393 8 256 119 8 256 8zm113.9 231L234.4 103.5c-9.4-9.4-24.6-9.4-33.9 0l-17 17c-9.4 9.4-9.4 24.6 0 33.9L285.1 256 183.5 357.6c-9.4 9.4-9.4 24.6 0 33.9l17 17c9.4 9.4 24.6 9.4 33.9 0L369.9 273c9.4-9.4 9.4-24.6 0-34z"/>
-            </svg>
-        </button>
-
-    </div>
-
-</div>
-
-<div class="artwork-popup" id="artworkPopup">
-    <button class="popup-close" id="popupClose" aria-label="Close popup">
-        &times;
-    </button>
-
-    <img src="" alt="" id="popupImage">
-</div>
+                <img src="" alt="" id="popupImage">
+            </div>
 
 
-            
- 
+
+
             <!-- PROGRESS BAR -->
             <div class="mt-7 h-[2px] w-full overflow-hidden bg-neutral-800">
 
-                <div
-                    id="galleryProgress"
-                    class="h-full w-0 bg-yellow-500 transition-none"
-                ></div>
+                <div id="galleryProgress" class="h-full w-0 bg-yellow-500 transition-none"></div>
 
             </div>
 
 
-        <% } else { %>
+            <% } else { %>
 
-            <!-- EMPTY GALLERY -->
-            <div class="rounded-xl border border-neutral-800 bg-neutral-950 px-5 py-20 text-center">
+                <!-- EMPTY GALLERY -->
+                <div class="rounded-xl border border-neutral-800 bg-neutral-950 px-5 py-20 text-center">
 
-                <h3 class="font-['Cormorant_Garamond'] text-3xl sm:text-4xl">
-                    No artwork available yet.
-                </h3>
+                    <h3 class="font-['Cormorant_Garamond'] text-3xl sm:text-4xl">
+                        No artwork available yet.
+                    </h3>
 
-                <p class="mt-3 text-sm text-neutral-500">
-                    New artwork will appear here soon.
-                </p>
+                    <p class="mt-3 text-sm text-neutral-500">
+                        New artwork will appear here soon.
+                    </p>
 
-            </div>
+                </div>
 
-        <% } %>
+                <% } %>
 
     </div>
 

@@ -398,6 +398,8 @@ body.popup-open {
     {
         width:100%;
         max-width:40%;
+        display: grid;
+        place-content: center;
 
     }
 }
